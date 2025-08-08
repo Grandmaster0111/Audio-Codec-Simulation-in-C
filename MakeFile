@@ -1,0 +1,14 @@
+CC = gcc
+CFLAGS = -Wall -O2
+
+OBJS = main.o wav_io.o dct.o
+
+audio_codec: $(OBJS)
+	$(CC) -o audio_codec $(OBJS) -lm
+
+main.o: main.c wav_io.h dct.h
+wav_io.o: wav_io.c wav_io.h
+dct.o: dct.c dct.h
+
+clean:
+	rm -f *.o audio_codec output.wav
